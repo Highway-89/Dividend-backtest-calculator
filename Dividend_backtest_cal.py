@@ -5,8 +5,6 @@ user_input = 0
 periods = 5
 capitals = None
 
-
-
 while True:
     try:
         ticker = input("Type your stock's symbols: ").upper().strip()
@@ -34,24 +32,6 @@ while True:
         break
     except ValueError:
         print ("Invalid input. Please type in the whole number or correct stock symbols")
-
-
-#exchange_ticker = yf.Ticker("THB=X")
-#usd_to_thb = exchange_ticker.history(period="1d")['Closed;'].iloc[-1]
-
-#currency_symbol = "$"
-#conversion_multiplier = 1.0
-#is_Thai_stock = False
-
-#if ".BK" in ticker:
-#    currency_symbol = "B"
-#    is_Thai_stock = True
-#else:
-#    try:
-#        exchange_ticker = yf.Ticker("THB=X")
-#        usd_to_thb = exchange_ticker.history(period="1d")["Closed"].iloc[-1]
-#    except Exception:
-#        usd_to_thb = 35.0
 
 stock_data = yf.Ticker(ticker)
 dividends = stock_data.dividends
@@ -86,9 +66,4 @@ print(f"Total dividends in the past {periods} years is {total_dividends}")
 #div_yield = (total_receive / value) * 100
 print(f"Current stock price is {stock_price:,.2f}")
 #print(f"Your total yield is {div_yield:.,2f}")
-#dividend_yield =
 
-#if is_Thai_stock:
-#    pass
-#else:
-#    print(f"Amount in THB is {total_dividends * usd_to_thb:.2f}")
